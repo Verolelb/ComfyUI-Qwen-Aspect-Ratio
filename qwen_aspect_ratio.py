@@ -36,7 +36,7 @@ class QwenAspectRatioSelectorLatent:
     # Liste des résolutions recommandées pour Qwen Image
     RECOMMENDED_RESOLUTIONS = [
         "1328x1328", "1664x928", "928x1664",
-        "1472x1140", "1140x1472", "1584x1056",
+        "1472x1104", "1104x1472", "1584x1056",
         "1056x1584", "1024x1024", "768x768", "512x512",
     ]
 
