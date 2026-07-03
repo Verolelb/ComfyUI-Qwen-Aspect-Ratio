@@ -44,7 +44,7 @@ class QwenAspectRatioSelectorLatent:
     def INPUT_TYPES(s):
         return {
             "required": {
-                "mode": (["Recommandé", "Ratio d'Aspect", "Manuel"],),
+                "mode": (["Recommended", "Aspect Ratio", "Manual"],),
                 "batch_size": ("INT", {"default": 1, "min": 1, "max": 64}),
                 "recommended": (s.RECOMMENDED_RESOLUTIONS,),
                 "aspect_ratio": (list(s.ASPECT_RATIOS.keys()),),
@@ -68,20 +68,20 @@ class QwenAspectRatioSelectorLatent:
     def generate(self, mode, batch_size, recommended, aspect_ratio, target_size, manual_width, manual_height):
         final_width, final_height = 1024, 1024
 
-        if mode == "Manuel":
+        if mode == "Manual":
             final_width = manual_width
             final_height = manual_height
 
-        elif mode == "Recommandé":
+        elif mode == "Recommended":
             try:
                 parts = recommended.split('x')
                 final_width = int(parts[0])
                 final_height = int(parts[1])
             except:
-                print("Erreur : La résolution recommandée est mal formatée. Utilisation des valeurs par défaut.")
+                print("Error: The recommended resolution is incorrectly formatted. Using default values.")
                 final_width, final_height = 1024, 1024
         
-        elif mode == "Ratio d'Aspect":
+        elif mode == "Aspect Ratio":
             w_ratio, h_ratio = self.ASPECT_RATIOS[aspect_ratio]
             
             if w_ratio > h_ratio:  # Paysage
